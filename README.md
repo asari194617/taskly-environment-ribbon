@@ -1,6 +1,6 @@
 # Taskly 環境リボン
 
-Taskly、企業ガイダンス、ポリシー、認証の画面右上に、赤い「本番環境」または青い「開発環境」のリボンを表示する Chrome 拡張機能です。Manifest V3 のコンテンツスクリプトで動作します。
+Taskly、企業ガイダンス、ポリシー、認証の画面右上に、赤い「本番環境」、青い「開発環境」、紫の「QA 環境」のリボンを表示する Chrome 拡張機能です。Manifest V3 のコンテンツスクリプトで動作します。
 
 | 対象 | 本番 | ローカル開発 |
 | --- | --- | --- |
@@ -8,6 +8,8 @@ Taskly、企業ガイダンス、ポリシー、認証の画面右上に、赤�
 | 企業ガイダンス | https://nnct-corp-guidance-2026.taskly.iy0306.com/ | https://local.nnct-corp-guidance-2026.taskly.iy0306.com/ |
 | ポリシー | https://policies.taskly.iy0306.com/ | https://local.policies.taskly.iy0306.com/ |
 | 認証 | https://auth.taskly.iy0306.com/login | https://local.auth.taskly.iy0306.com/login |
+
+認証 QA の [OAuth テストクライアント](https://taskly-auth-qa.iy0306.com/) と [メールキャッチャー](https://taskly-auth-qa-mail.iy0306.com/) にも QA リボンを表示します。
 
 開発用のURLは [Taskly のローカル HTTPS 手順](https://github.com/asari194617/taskly/blob/main/docs/local-development.md#local-https) に従ってセットアップしてください。
 
@@ -22,7 +24,7 @@ Taskly、企業ガイダンス、ポリシー、認証の画面右上に、赤�
 
 ## 検証
 
-Node.js 26 で対象の8つの HTTPS origin、表示ラベルと色、対象外の origin、重複表示の防止を検証します。GitHub Actions も同じテストを実行し、行・関数ともに80%以上のカバレッジを要求します。
+Node.js 26 で対象の10件の HTTPS origin、表示ラベルと色、対象外の origin、重複表示の防止を検証します。GitHub Actions も同じテストを実行し、行・関数ともに80%以上のカバレッジを要求します。
 
 ```sh
 node --test --experimental-test-coverage \
