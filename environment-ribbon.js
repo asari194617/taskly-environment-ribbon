@@ -8,6 +8,8 @@
   const environments = new Map([
     ...hosts.map((host) => [`https://${host}`, { label: "本番環境", color: "#b91c1c" }]),
     ...hosts.map((host) => [`https://local.${host}`, { label: "開発環境", color: "#1d4ed8" }]),
+    ["https://taskly-auth-qa.iy0306.com", { label: "QA 環境", color: "#6d28d9" }],
+    ["https://taskly-auth-qa-mail.iy0306.com", { label: "QA 環境", color: "#6d28d9" }],
   ]);
   const environment = environments.get(window.location.origin);
   if (!environment) return;

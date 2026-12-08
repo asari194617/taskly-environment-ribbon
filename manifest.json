@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Taskly 環境リボン",
-  "version": "1.3.0",
-  "description": "Taskly、企業ガイダンス、ポリシー、認証の画面に本番・ローカル開発環境を表示します。",
+  "version": "1.4.0",
+  "description": "Taskly、企業ガイダンス、ポリシー、認証の画面に本番・ローカル開発・QA 環境を表示します。",
   "content_scripts": [
     {
       "matches": [
@@ -13,7 +13,9 @@
         "https://local.taskly.iy0306.com/*",
         "https://local.nnct-corp-guidance-2026.taskly.iy0306.com/*",
         "https://local.policies.taskly.iy0306.com/*",
-        "https://local.auth.taskly.iy0306.com/*"
+        "https://local.auth.taskly.iy0306.com/*",
+        "https://taskly-auth-qa.iy0306.com/*",
+        "https://taskly-auth-qa-mail.iy0306.com/*"
       ],
       "js": [
         "environment-ribbon.js"

@@ -16,9 +16,11 @@ const productionOrigins = [
 ];
 
 const localOrigins = productionOrigins.map((origin) => origin.replace("https://", "https://local."));
+const qaOrigins = ["https://taskly-auth-qa.iy0306.com", "https://taskly-auth-qa-mail.iy0306.com"];
 const environments = [
   { origins: productionOrigins, label: "本番環境", color: "#b91c1c" },
   { origins: localOrigins, label: "開発環境", color: "#1d4ed8" },
+  { origins: qaOrigins, label: "QA 環境", color: "#6d28d9" },
 ];
 
 function run(origin) {
@@ -47,8 +49,8 @@ function run(origin) {
   return { children, context };
 }
 
-test("content script is scoped to the exact HTTPS production and local origins", () => {
-  assert.deepEqual(manifest.content_scripts[0].matches, [...productionOrigins, ...localOrigins].map((origin) => `${origin}/*`));
+test("content script is scoped to the exact HTTPS environment origins", () => {
+  assert.deepEqual(manifest.content_scripts[0].matches, [...productionOrigins, ...localOrigins, ...qaOrigins].map((origin) => `${origin}/*`));
   assert.equal(manifest.permissions, undefined);
   assert.equal(manifest.host_permissions, undefined);
   for (const origin of [
@@ -66,6 +68,9 @@ test("content script is scoped to the exact HTTPS production and local origins",
     "http://auth.taskly.iy0306.com",
     "https://taskly-auth.iy0306.com",
     "https://taskly-auth-api.iy0306.com",
+    "http://taskly-auth-qa.iy0306.com",
+    "https://taskly-auth-qa.iy0306.com:8443",
+    "https://taskly-auth-qa-mail.iy0306.com.evil.test",
     "https://auth.taskly.iy0306.com.evil.test",
     "https://auth.taskly.iy0306.com:8443",
     "http://localhost:3000",
