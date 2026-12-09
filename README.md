@@ -24,7 +24,7 @@ Taskly、企業ガイダンス、ポリシー、認証の画面右上に、赤�
 
 ## 検証
 
-Node.js 26 で対象の10件の HTTPS origin、表示ラベルと色、対象外の origin、重複表示の防止を検証します。GitHub Actions も同じテストを実行し、行・関数ともに80%以上のカバレッジを要求します。
+Node.js 26.15.0 で対象の10件の HTTPS origin、表示ラベルと色、対象外の origin、重複表示の防止を検証します。GitHub Actions も同じテストを実行し、行・関数ともに80%以上のカバレッジを要求します。
 
 ```sh
 node --test --experimental-test-coverage \
