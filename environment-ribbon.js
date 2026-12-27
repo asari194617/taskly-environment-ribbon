@@ -1,13 +1,14 @@
 (() => {
-  const hosts = [
+  const hostsWithLocalDevelopment = [
     "taskly.iy0306.com",
     "nnct-corp-guidance-2026.taskly.iy0306.com",
     "policies.taskly.iy0306.com",
     "auth.taskly.iy0306.com",
   ];
+  const productionHosts = [...hostsWithLocalDevelopment, "learn.taskly.iy0306.com"];
   const environments = new Map([
-    ...hosts.map((host) => [`https://${host}`, { label: "本番環境", color: "#b91c1c" }]),
-    ...hosts.map((host) => [`https://local.${host}`, { label: "開発環境", color: "#1d4ed8" }]),
+    ...productionHosts.map((host) => [`https://${host}`, { label: "本番環境", color: "#b91c1c" }]),
+    ...hostsWithLocalDevelopment.map((host) => [`https://local.${host}`, { label: "開発環境", color: "#1d4ed8" }]),
     ["https://taskly-auth-qa.iy0306.com", { label: "QA 環境", color: "#6d28d9" }],
     ["https://taskly-auth-qa-mail.iy0306.com", { label: "QA 環境", color: "#6d28d9" }],
   ]);
