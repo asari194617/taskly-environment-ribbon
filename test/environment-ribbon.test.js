@@ -8,14 +8,15 @@ const root = path.join(__dirname, "..");
 const scriptPath = path.join(root, "environment-ribbon.js");
 const script = fs.readFileSync(scriptPath, "utf8");
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
-const productionOrigins = [
+const originsWithLocalDevelopment = [
   "https://taskly.iy0306.com",
   "https://nnct-corp-guidance-2026.taskly.iy0306.com",
   "https://policies.taskly.iy0306.com",
   "https://auth.taskly.iy0306.com",
 ];
 
-const localOrigins = productionOrigins.map((origin) => origin.replace("https://", "https://local."));
+const productionOrigins = [...originsWithLocalDevelopment, "https://learn.taskly.iy0306.com"];
+const localOrigins = originsWithLocalDevelopment.map((origin) => origin.replace("https://", "https://local."));
 const qaOrigins = ["https://taskly-auth-qa.iy0306.com", "https://taskly-auth-qa-mail.iy0306.com"];
 const environments = [
   { origins: productionOrigins, label: "本番環境", color: "#b91c1c" },
@@ -73,6 +74,11 @@ test("content script is scoped to the exact HTTPS environment origins", () => {
     "https://taskly-auth-qa-mail.iy0306.com.evil.test",
     "https://auth.taskly.iy0306.com.evil.test",
     "https://auth.taskly.iy0306.com:8443",
+    "http://learn.taskly.iy0306.com",
+    "https://api.learn.taskly.iy0306.com",
+    "https://local.learn.taskly.iy0306.com",
+    "https://learn.taskly.iy0306.com.evil.test",
+    "https://learn.taskly.iy0306.com:8443",
     "http://localhost:3000",
     "http://local.taskly.iy0306.com",
     "https://local.taskly.iy0306.com.evil.test",
